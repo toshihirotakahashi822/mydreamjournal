@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Dream Journal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>夢日記ポータル</h1>
+        <p>見た夢を忘れる前に記録しましょう。データはブラウザに保存されます。</p>
+        
+        <div class="input-area">
+            <textarea id="dreamInput" placeholder="どんな夢を見た？"></textarea>
+            <button id="saveBtn">記録する</button>
+        </div>
+
+        <div id="dreamList">
+            <h2>これまでの記録</h2>
+            <ul id="listUl"></ul>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

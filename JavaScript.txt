@@ -1,0 +1,24 @@
+const saveBtn = document.getElementById('saveBtn');
+const dreamInput = document.getElementById('dreamInput');
+const listUl = document.getElementById('listUl');
+
+// 保存
+saveBtn.addEventListener('click', () => {
+    const text = dreamInput.value;
+    if (!text) return;
+
+    const dreams = JSON.parse(localStorage.getItem('myDreams') || '[]');
+    dreams.push({ text, date: new Date().toLocaleString() });
+    localStorage.setItem('myDreams', JSON.stringify(dreams));
+    
+    dreamInput.value = '';
+    renderDreams();
+});
+
+// 表示
+function renderDreams() {
+    const dreams = JSON.parse(localStorage.getItem('myDreams') || '[]');
+    listUl.innerHTML = dreams.map(d => `<li><small>${d.date}</small><br>${d.text}</li>`).reverse().join('');
+}
+
+renderDreams();
